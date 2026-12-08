@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Osnovne HTML5 oznake i atributi</title>
+</head>
+<body>
+
+    <header>
+        <h1>Vježba: Osnovni HTML5 elementi i atributi</h1>
+        <p>Ova stranica prikazuje najvažnije početničke oznake i njihove najčešće atribute bez upotrebe CSS-a.</p>
+    </header>
+
+    <hr>
+
+    <main>
+        <!-- 1. Tekst i naglašavanje -->
+        <section>
+            <h2>1. Oznake za oblikovanje teksta</h2>
+            <p>Ovo je običan odlomak teksta napisan unutar oznake <code>&lt;p&gt;</code>.</p>
+            <p>
+                U tekstu možemo koristiti <strong>podebljani tekst za važnost</strong> (<code>&lt;strong&gt;</code>) 
+                ili <em>ukošeni tekst za naglasak</em> (<code>&lt;em&gt;</code>).
+            </p>
+            <p>Ako želimo prijeći u novi red bez novog odlomka, koristimo samozatvarajuću oznaku <code>&lt;br&gt;</code>:<br>
+            Evo nas u novom redu!</p>
+        </section>
+
+        <hr>
+
+        <!-- 2. Poveznice i atributi href, target, title -->
+        <section>
+            <h2>2. Poveznice (Linkovi) i njihovi atributi</h2>
+            <p>Oznaka <code>&lt;a&gt;</code> koristi atribut <strong>href</strong> za odredište, <strong>target</strong> za način otvaranja i <strong>title</strong> za opis pri prelasku mišem:</p>
+            <ul>
+                <li><a href="https://mozilla.org" target="_blank" rel="noopener noreferrer" title="Otvori MDN dokumentaciju u novoj kartici">MDN HTML Dokumentacija</a> (otvara se u novoj kartici)</li>
+                <li><a href="#popisi" title="Skoči na sekciju s popisima">Poveznica unutar iste stranice (skok na Popise)</a></li>
+            </ul>
+        </section>
+
+        <hr>
+
+        <!-- 3. Slike i atributi src, alt, width, height -->
+        <section>
+            <h2>3. Slike i obavezni atributi</h2>
+            <p>Oznaka <code>&lt;img&gt;</code> je samozatvarajuća. Njezini ključni atributi su <strong>src</strong> (putanja do slike) i <strong>alt</strong> (zamjenski tekst ako se slika ne učita):</p>
+            
+            <figure>
+                <img src="https://w3.org" alt="Službeni narančasti HTML5 logotip" width="128" height="128">
+                <figcaption>Primjer slike s definiranim atributima <code>src</code>, <code>alt</code>, <code>width</code> i <code>height</code>.</figcaption>
+            </figure>
+        </section>
+
+        <hr>
+
+        <!-- 4. Popisi (liste) -->
+        <section id="popisi">
+            <h2>4. Vrste popisa</h2>
+            
+            <h3>Nenumerirani popis (<code>&lt;ul&gt;</code>)</h3>
+            <ul>
+                <li>Oznaka <code>&lt;html&gt;</code></li>
+                <li>Oznaka <code>&lt;head&gt;</code></li>
+                <li>Oznaka <code>&lt;body&gt;</code></li>
+            </ul>
+
+            <h3>Numerirani popis (<code>&lt;ol&gt;</code>) s atributom <code>start</code></h3>
+            <ol start="5">
+                <li>Peti korak učenja (brojanje počinje od 5 zahvaljujući atributu <code>start="5"</code>)</li>
+                <li>Šesti korak učenja</li>
+                <li>Sedmi korak učenja</li>
+            </ol>
+        </section>
+
+        <hr>
+
+        <!-- 5. Jednostavan obrazac s atributima za unos -->
+        <section>
+            <h2>5. Osnovna polja za unos (<code>&lt;input&gt;</code>)</h2>
+            <p>Polja za unos koriste različite vrijednosti atributa <strong>type</strong>, <strong>placeholder</strong> (pomoćni tekst) i <strong>required</strong> (obavezno polje):</p>
+            
+            <form action="#" method="get">
+                <p>
+                    <label for="korisnik">Korisničko ime:</label><br>
+                    <input type="text" id="korisnik" name="korisnik" placeholder="Upišite ime..." required>
+                </p>
+
+                <p>
+                    <label for="lozinka">Lozinka (skriva znakove):</label><br>
+                    <input type="password" id="lozinka" name="lozinka" maxlength="12" placeholder="Maks. 12 znakova">
+                </p>
+
+                <p>
+                    <input type="checkbox" id="uvjeti" name="uvjeti" checked>
+                    <label for="uvjeti">Razumijem kako radi atribut <code>checked</code> (unaprijed označeno)</label>
+                </p>
+
+                <input type="submit" value="Testiraj slanje">
+                <input type="reset" value="Očisti polja">
+            </form>
+        </section>
+    </main>
+
+    <hr>
+
+    <footer>
+        <p><small>Kraj vježbe za osnovni HTML5. Svi korišteni elementi i atributi su 100% ispravni prema W3C standardu.</small></p>
+    </footer>
+
+</body>
+</html>
