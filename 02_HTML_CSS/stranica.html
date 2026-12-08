@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moja prva stranica</title>
+</head>
+<body>
+    Hello world
+</body>
+</html><!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Učenje HTML-a – Osnove i primjeri</title>
+</head>
+<body>
+
+    <header>
+        <h1>Učenje HTML-a</h1>
+        <p>Vodič kroz osnove jezika za označavanje hiperteksta bez upotrebe CSS-a.</p>
+        <nav aria-label="Glavna navigacija">
+            <ul>
+                <li><a href="#uvod">Što je HTML?</a></li>
+                <li><a href="#elementi">Osnovni elementi</a></li>
+                <li><a href="#tablica">Pregled oznaka</a></li>
+                <li><a href="#forma">Interaktivna forma</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+        <section id="uvod">
+            <h2>Što je HTML?</h2>
+            <p><strong>HTML</strong> (<em>HyperText Markup Language</em>) je standardni jezik za izradu strukture web stranica. On pregledniku govori kako prikazati sadržaj poput naslova, odlomaka, poveznica i tablica.</p>
+            <blockquote>
+                <p>Dobra semantička struktura čini web stranicu dostupnom svim korisnicima i tražilicama, čak i bez ikakvog vizualnog oblikovanja.</p>
+            </blockquote>
+        </section>
+
+        <section id="elementi">
+            <h2>Osnovni gradivni elementi</h2>
+            <p>Svaki HTML dokument sastoji se od ugniježđenih elemenata. Evo kako izgleda najjednostavniji primjer koda:</p>
+            
+            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="hr"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Naslov stranice&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Pozdrav svijete!&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+            <h3>Koraci za početak učenja:</h3>
+            <ol>
+                <li>Otvorite bilo koji uređivač teksta (npr. Notepad ili VS Code).</li>
+                <li>Spremite datoteku s nastavkom <code>.html</code> (npr. <code>index.html</code>).</li>
+                <li>Otvorite datoteku u web pregledniku.</li>
+            </ol>
+        </section>
+
+        <section id="tablica">
+            <h2>Često korištene HTML oznake</h2>
+            <table border="1">
+                <caption>Pregled osnovnih semantičkih oznaka</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Oznaka</th>
+                        <th scope="col">Naziv</th>
+                        <th scope="col">Namjena</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&lt;h1&gt; - &lt;h6&gt;</code></td>
+                        <td>Naslovi</td>
+                        <td>Definiraju hijerarhiju naslova na stranici</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;p&gt;</code></td>
+                        <td>Odlomak</td>
+                        <td>Služi za pisanje običnog teksta</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;a&gt;</code></td>
+                        <td>Poveznica</td>
+                        <td>Povezuje stranicu s drugim stranicama ili dijelovima</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;ul&gt; / &lt;ol&gt;</code></td>
+                        <td>Liste</td>
+                        <td>Stvaraju nenumerirane i numerirane popise</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="forma">
+            <h2>Provjerite svoje znanje</h2>
+            <form action="#" method="post">
+                <fieldset>
+                    <legend>Kratka anketa o učenju</legend>
+                    
+                    <p>
+                        <label for="ime">Vaše ime:</label><br>
+                        <input type="text" id="ime" name="ime" required>
+                    </p>
+
+                    <p>
+                        <label for="razina">Trenutna razina znanja:</label><br>
+                        <select id="razina" name="razina">
+                            <option value="pocetnik">Početnik</option>
+                            <option value="srednja">Srednja razina</option>
+                            <option value="napredni">Napredni korisnik</option>
+                        </select>
+                    </p>
+
+                    <p>
+                        <label for="poruka">Što želite sljedeće naučiti?</label><br>
+                        <textarea id="poruka" name="poruka" rows="4" cols="40"></textarea>
+                    </p>
+
+                    <button type="submit">Pošalji odgovore</button>
+                </fieldset>
+            </form>
+        </section>
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>Izrađeno u svrhu učenja čistog HTML5 standarda. Provjerite valjanost na <a href="https://w3.org" target="_blank" rel="noopener noreferrer">W3C Validatoru</a>.</p>
+    </footer>
+
+</body>
+</html>
