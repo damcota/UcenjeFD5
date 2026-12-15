@@ -1,0 +1,251 @@
+Evo kompletne, gotove Secret Santa web stranice u jednoj HTML datoteci (s uključenim CSS-om i JavaScriptom, pretpostavljam da je "assm" tipfeler za CSS/JS).
+Stranica funkcionira potpuno lokalno u pregledniku. Podržava dodavanje sudionika, postavljanje ograničenja (tko koga ne smije izvući, npr. partneri), nasumično izvlačenje parova i tajno otkrivanje (svaka osoba klikne na svoje ime kako bi vidjela kome kupuje poklon, a zatim sakrije ekran prije nego preda uređaj dalje).
+Spremi sljedeći kod kao secret-santa.html i otvori ga u bilo kojem pregledniku:
+html
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎅 Secret Santa Generator</title>
+   
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🎅 Secret Santa</h1>
+        <p>Dodaj sudionike, postavi pravila i tajno izvuci parove!</p>
+    </header>
+
+    <div class="content">
+        <div id="error-msg" class="error"></div>
+
+        <!-- FAZA 1: UNOS -->
+        <div id="setup-view">
+            <div class="section">
+                <h2>1. Sudionici</h2>
+                <div class="input-group">
+                    <input type="text" id="name-input" placeholder="Upiši ime (npr. Ana)..." onkeypress="handleEnter(event)">
+                    <button class="btn-add" onclick="addParticipant()">Dodaj</button>
+                </div>
+                <div id="participants-list" class="tag-list"></div>
+            </div>
+
+            <div class="section" id="exclusions-section" style="display:none;">
+                <h2>2. Tko koga NE SMIJE izvući (opcionalno)</h2>
+                <div class="input-group">
+                    <select id="excl-giver"></select>
+                    <span style="align-self:center; font-weight:bold;">➔ 🚫</span>
+                    <select id="excl-receiver"></select>
+                    <button class="btn-secondary" onclick="addExclusion()">Zabrani</button>
+                </div>
+                <div id="exclusions-list" class="tag-list"></div>
+            </div>
+
+            <div class="section">
+                <h2>3. Budžet i napomena (opcionalno)</h2>
+                <input type="text" id="budget-input" placeholder="npr. Maksimalno 20 €, poklon ručne izrade..." style="width:100%;">
+            </div>
+
+            <button class="btn-draw" onclick="drawNames()">🎁 Izvuci parove!</button>
+        </div>
+
+        <!-- FAZA 2: REZULTATI -->
+        <div id="results-view">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                <h2 style="margin:0; border:none;">Klikni na svoje ime:</h2>
+                <button class="btn-secondary" onclick="resetApp()">↩ Novo izvlačenje</button>
+            </div>
+            
+            <p id="budget-display" style="background:#eafaf1; padding:10px; border-radius:8px; color:var(--dark-green); font-weight:500; display:none;"></p>
+
+            <!-- Tajni okvir za otkrivanje -->
+            <div id="reveal-box" class="reveal-box">
+                <h3 id="reveal-header">Kupuješ poklon za:</h3>
+                <div id="target-name" class="target-name"></div>
+                <button class="btn-add" onclick="hideReveal()">Sakrij i predaj dalje ✅</button>
+            </div>
+
+            <div id="cards-container"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let participants = [];
+    let exclusions = []; // { giver: 'Ana', receiver: 'Marko' }
+    let assignments = {}; // { 'Ana': 'Ivana', ... }
+    let revealedSet = new Set();
+
+    function showError(msg) {
+        const el = document.getElementById('error-msg');
+        el.textContent = msg;
+        el.style.display = 'block';
+        setTimeout(() => { el.style.display = 'none'; }, 4000);
+    }
+
+    function handleEnter(e) {
+        if (e.key === 'Enter') addParticipant();
+    }
+
+    function addParticipant() {
+        const input = document.getElementById('name-input');
+        const name = input.value.trim();
+
+        if (!name) return;
+        if (participants.some(p => p.toLowerCase() === name.toLowerCase())) {
+            showError('To ime je već na popisu!');
+            return;
+        }
+
+        participants.push(name);
+        input.value = '';
+        input.focus();
+        updateUI();
+    }
+
+    function removeParticipant(name) {
+        participants = participants.filter(p => p !== name);
+        exclusions = exclusions.filter(ex => ex.giver !== name && ex.receiver !== name);
+        updateUI();
+    }
+
+    function addExclusion() {
+        const giver = document.getElementById('excl-giver').value;
+        const receiver = document.getElementById('excl-receiver').value;
+
+        if (!giver || !receiver || giver === receiver) {
+            showError('Odaberi dvije različite osobe za zabranu.');
+            return;
+        }
+
+        const exists = exclusions.some(ex => ex.giver === giver && ex.receiver === receiver);
+        if (exists) {
+            showError('Ova zabrana već postoji.');
+            return;
+        }
+
+        exclusions.push({ giver, receiver });
+Pripazite na kôd.
+updateUI();
+}
+function removeExclusion(index) {
+exclusions.splice(index, 1);
+updateUI();
+}
+function updateUI() {
+// Prikaz sudionika
+const pList = document.getElementById('participants-list');
+pList.innerHTML = participants.map(p => <div class="tag"> ${escapeHTML(p)} <span class="remove" onclick="removeParticipant('${escapeJS(p)}')">✕</span> </div>).join('');
+// Sekcija za zabrane
+const exclSec = document.getElementById('exclusions-section');
+if (participants.length >= 3) {
+exclSec.style.display = 'block';
+const options = participants.map(p => <option value="${escapeHTML(p)}">${escapeHTML(p)}</option>).join('');
+document.getElementById('excl-giver').innerHTML = options;
+document.getElementById('excl-receiver').innerHTML = options;
+} else {
+exclSec.style.display = 'none';
+}
+// Prikaz zabrana
+const eList = document.getElementById('exclusions-list');
+eList.innerHTML = exclusions.map((ex, i) => <div class="tag exclusion"> ${escapeHTML(ex.giver)} ➔ 🚫 ${escapeHTML(ex.receiver)} <span class="remove" onclick="removeExclusion(${i})">✕</span> </div>).join('');
+}
+function drawNames() {
+if (participants.length < 3) {
+showError('Potrebna su najmanje 3 sudionika za izvlačenje!');
+return;
+}
+// Pokušaj pronaći valjanu kombinaciju (max 2000 pokušaja)
+let success = false;
+for (let attempt = 0; attempt < 2000; attempt++) {
+let receivers = [...participants];
+shuffleArray(receivers);
+let valid = true;
+let tempAssignments = {};
+for (let i = 0; i < participants.length; i++) {
+const giver = participants[i];
+const receiver = receivers[i];
+// Ne smije izvući sebe niti zabranjenu osobu
+const isExcluded = exclusions.some(ex => ex.giver === giver && ex.receiver === receiver);
+if (giver === receiver || isExcluded) {
+valid = false;
+break;
+}
+tempAssignments[giver] = receiver;
+}
+if (valid) {
+assignments = tempAssignments;
+success = true;
+break;
+}
+}
+if (!success) {
+showError('Nemoguće je složiti parove s ovim zabranama. Ukloni neku zabranu i pokušaj ponovno.');
+return;
+}
+// Prebaci na prikaz rezultata
+revealedSet.clear();
+document.getElementById('setup-view').style.display = 'none';
+document.getElementById('results-view').style.display = 'block';
+document.getElementById('reveal-box').style.display = 'none';
+const budget = document.getElementById('budget-input').value.trim();
+const budgetEl = document.getElementById('budget-display');
+if (budget) {
+budgetEl.textContent = '🎄 Pravila / Budžet: ' + budget;
+budgetEl.style.display = 'block';
+} else {
+budgetEl.style.display = 'none';
+}
+renderCards();
+}
+function renderCards() {
+const container = document.getElementById('cards-container');
+container.innerHTML = participants.map(p => {
+const isDone = revealedSet.has(p);
+return <div class="participant-card"> <div> <div class="participant-name">${escapeHTML(p)}</div> ${isDone ? '<div class="done-badge">✓ Već pregledano</div>' : ''} </div> <button class="${isDone ? 'btn-secondary' : 'btn-draw'}"  style="width:auto; margin:0; padding:10px 16px; font-size:0.95rem;" onclick="revealTarget('${escapeJS(p)}')"> ${isDone ? 'Pogledaj opet' : 'Otkrij 🎁'} </button> </div>;
+}).join('');
+}
+function revealTarget(giver) {
+const target = assignments[giver];
+document.getElementById('reveal-header').textContent = ${giver}, kupuješ poklon za:;
+document.getElementById('target-name').textContent = 🎁 ${target} 🎁;
+document.getElementById('reveal-box').style.display = 'block';
+revealedSet.add(giver);
+renderCards();
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function hideReveal() {
+document.getElementById('reveal-box').style.display = 'none';
+}
+function resetApp() {
+if (confirm('Sigurno želiš poništiti ovo izvlačenje i vratiti se na početak?')) {
+document.getElementById('results-view').style.display = 'none';
+document.getElementById('setup-view').style.display = 'block';
+}
+}
+function shuffleArray(array) {
+for (let i = array.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+[array[i], array[j]] = [array[j], array[i]];
+}
+}
+function escapeHTML(str) {
+return str.replace(/[&<>'"]/g, tag => ({
+'&': '&', '<': '<', '>': '>', "'": ''', '"': '"'
+}[tag]));
+}
+function escapeJS(str) {
+return str.replace(/\/g, '\\').replace(/'/g, "\'");
+}
+
+### Što je sve uključeno u ovoj jednoj datoteci:
+* **Unos sudionika** putem tipke ili pritiskom na `Enter`.
+* **Zabrane izvlačenja** (npr. ako muž i žena ili brat i sestra ne smiju izvući jedno drugo).
+* **Algoritam provjere** koji garantira da nitko neće izvući samog sebe ni zabranjenu osobu.
+* **Privatno otkrivanje na jednom ekranu** — svaka osoba otvori svoje ime, vidi rezultat i klikne *Sakrij* prije nego preda mobitel ili laptop idućoj osobi.
+
+<FollowUp>
+Želiš li da dodam još neku funkcionalnost, poput **slanja rezultata putem WhatsAppa/e-maila** (za ekipu koja nije na istom mjestu) ili **animacije padanja snijega**?
+</FollowUp>
