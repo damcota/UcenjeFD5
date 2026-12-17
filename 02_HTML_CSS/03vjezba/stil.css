@@ -1,0 +1,112 @@
+ 
+        /* Osnovna tipografija i boje */
+        body {
+            color: #1e293b;
+            font: normal 400 16px/1.6 system-ui, -apple-system, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 400;
+            font-variant: normal;
+            font-kerning: auto;
+            font-language-override: normal;
+            font-optical-sizing: auto;
+            font-palette: normal;
+            font-size-adjust: none;
+            font-smooth: auto;
+            font-stretch: normal;
+            text-align: left;
+            text-align-last: auto;
+            text-rendering: optimizeLegibility;
+            line-height: 1.6;
+            letter-spacing: 0.2px;
+            word-spacing: 1px;
+            direction: ltr;
+            unicode-bidi: normal;
+            writing-mode: horizontal-tb;
+        }
+
+        h1 {
+            color: #0f4c81;
+            font-size: 2.2rem;
+            background-color: yellow;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.15);
+            text-wrap: balance;
+            text-wrap-mode: wrap;
+            text-wrap-style: balance;
+        }
+
+        h2 {
+            color: #0369a1;
+            background-color: yellow;
+            text-decoration: underline;
+            text-decoration-color: #38bdf8;
+            text-decoration-line: underline;
+            text-decoration-skip-ink: auto;
+            text-decoration-style: solid;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 4px;
+            text-underline-position: under;
+        }
+
+        h3 {
+            font-variant-caps: small-caps;
+            font-synthesis: weight style small-caps;
+            font-synthesis-small-caps: auto;
+            font-synthesis-style: auto;
+            font-synthesis-weight: auto;
+        }
+
+        h4 {
+            font-variant-alternates: normal;
+            font-variant-east-asian: normal;
+            font-variant-emoji: text;
+            font-variant-ligatures: common-ligatures;
+            font-variant-numeric: tabular-nums;
+            font-variant-position: normal;
+            font-variation-settings: normal;
+        }
+
+        h5 {
+            text-emphasis: filled circle #0284c7;
+            text-emphasis-color: #0284c7;
+            text-emphasis-position: over right;
+            text-emphasis-style: filled circle;
+        }
+
+        h6 {
+            visibility: visible;
+            text-box: normal;
+            text-box-edge: auto;
+            text-box-trim: none;
+        }
+
+        /* Stilovi za odlomke i prijelome */
+        p {
+            text-indent: 1.5em;
+            text-justify: inter-word;
+            hyphens: auto;
+            hyphenate-character: "-";
+            hyphenate-limit-chars: 6 3 2;
+            hanging-punctuation: first;
+            line-break: auto;
+            word-break: normal;
+            text-autospace: normal;
+        }
+
+        p::first-letter {
+            initial-letter: 2;
+        }
+
+        .skraceni-tekst {
+            white-space: nowrap;
+            white-space-collapse: collapse;
+            text-overflow: ellipsis;
+        }
+
+        .okomiti-natpis {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            background-color: yellow;
+        }
